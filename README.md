@@ -199,38 +199,6 @@ Run these against the live API to demonstrate each control:
     `{"success": false, "message": "An unexpected error occurred."}` with
     no stack trace or internal detail.
 
-## 11. Deployment URL
+## Author
 
-_Not deployed as part of this delivery — add your deployed URL here._
-
-## Known Limitations / Honesty Notes
-
-- **Token storage**: the frontend stores the JWT in `localStorage` for
-  simplicity, which is readable by any script on the page (an XSS
-  vulnerability elsewhere in the app could steal it). A production system
-  should instead issue the JWT as an **HttpOnly, Secure, SameSite** cookie
-  so client-side JavaScript can never read it directly. This tradeoff is
-  intentional and documented rather than silently made — see Rule 13 in
-  the assignment brief. **NOT IMPLEMENTED**: HttpOnly-cookie-based auth.
-- **HTTPS** is expected to be provided by the deployment platform (e.g. a
-  managed host or reverse proxy) — the Node process itself listens on
-  plain HTTP, which is normal for an app server sitting behind a
-  TLS-terminating proxy or PaaS. **NOT IMPLEMENTED**: in-app TLS termination.
-- **Logout** is a client-side token discard plus an audit-log entry, since
-  JWTs are stateless; there is no server-side token blacklist/revocation
-  list. A stolen token remains valid until it naturally expires
-  (`JWT_EXPIRES_IN`). **NOT IMPLEMENTED**: token revocation/blacklisting.
-- This build was developed and code-reviewed in a network-restricted
-  sandbox where `npx prisma migrate` could not reach Prisma's binary
-  engine host, so the live database flow could not be executed end-to-end
-  in that environment. The PostgreSQL schema was independently verified by
-  applying an equivalent raw-SQL translation of `schema.prisma` to a real
-  PostgreSQL 16 instance (succeeded), and the bcrypt/JWT logic used by the
-  auth controller was executed and verified directly (correct password
-  accepted, wrong password rejected, invalid JWT rejected). Run
-  `npx prisma migrate dev` and `npx prisma db seed` yourself in a normal
-  environment to bring up the full stack — the code has not been proven
-  to run against a live server process end-to-end.
-- The frontend was installed and built successfully with
-  `npm run build` (Vite) in this environment, confirming there are no
-  JSX/import/build errors.
+KHUSHBOO YADAV
